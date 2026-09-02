@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EAP Challenge — Desafio de Correção</title>
+<style>
+  /* ===== Reset CSS  OBSERVAÇÃO, REFATORAR ISSO EM UMA FOLHA DE ESTILHO SEPARADA sendo uma só para guardar variaveis e reset ===== */
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  html { scroll-behavior: smooth; }
+  ul, ol { list-style: none; }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; border: none; background: none; cursor: pointer; }
+
+  
+  /*FORMA DE DECLARAR VARIÀVEIS EM CSS */
+  :root {
+    --azul-900: #12324f;
+    --azul-700: #1d5a8a;
+    --azul-500: #2f7fc1;
+    --azul-100: #eaf3fb;
+    --branco: #ffffff;
+    --branco-claro: #f7fbfe;
+    --pad: 8px;
+    --sombra: 0 4px 12px rgba(18, 50, 79, 0.12);
+    --header-altura: 64px;
+  }
+
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--branco-claro);
+    color: var(--azul-900);
+    line-height: 1.5;
+  }
+
+  
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-altura);
+    background: var(--branco);
+    box-shadow: var(--sombra);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--pad) calc(var(--pad) * 3);
+    z-index: 100;
+  }
+
+  header .logo {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--azul-700);
+  }
+
+  header nav ul {
+    display: flex;
+    gap: calc(var(--pad) * 3);
+  }
+
+  header nav a {
+    padding: var(--pad);
+    font-weight: 500;
+    color: var(--azul-900);
+    border-radius: 6px;
+    transition: background 0.15s ease;
+  }
+
+  header nav a:hover,
+  header nav a:focus-visible {
+    background: var(--azul-100);
+  }
+
+ 
+  main {
+    padding-top: var(--header-altura);
+  }
+
+  section {
+    padding: calc(var(--pad) * 6) calc(var(--pad) * 3);
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  section h1, section h2 {
+    color: var(--azul-700);
+    margin-bottom: calc(var(--pad) * 2);
+  }
+
+  section p {
+    max-width: 65ch;
+    margin-bottom: var(--pad);
+  }
+
+  #produtos {
+    background: var(--azul-100);
+    border-radius: 8px;
+    margin-top: calc(var(--pad) * 3);
+  }
+
+  
+  #sobre {
+    margin-top: calc(var(--pad) * 3);
+  }
+
+  
+  .grid-caixas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: calc(var(--pad) * 2);
+    margin-top: calc(var(--pad) * 3);
+  }
+
+  .caixa {
+    background: var(--branco);
+    border-radius: 8px;
+    box-shadow: var(--sombra);
+    padding: calc(var(--pad) * 3);
+    text-align: center;
+  }
+
+  .caixa span {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    border-radius: 50%;
+    background: var(--azul-500);
+    color: var(--branco);
+    font-weight: 700;
+    margin-bottom: var(--pad);
+  }
+
+ 
+  .download-area {
+    background: var(--azul-900);
+    color: var(--branco);
+    border-radius: 8px;
+    margin-top: calc(var(--pad) * 3);
+    text-align: center;
+  }
+
+  .download-area h2 {
+    color: var(--branco);
+  }
+
+  .btn-download {
+    display: inline-block;
+    margin-top: calc(var(--pad) * 2);
+    padding: calc(var(--pad) * 1.5) calc(var(--pad) * 4);
+    background: var(--azul-500);
+    color: var(--branco);
+    border-radius: 6px;
+    font-weight: 600;
+    box-shadow: var(--sombra);
+    transition: background 0.15s ease;
+  }
+
+  .btn-download:hover,
+  .btn-download:focus-visible {
+    background: var(--azul-700);
+  }
+
+  footer {
+    padding: calc(var(--pad) * 3);
+    text-align: center;
+    color: var(--azul-700);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Web Challenge</div>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#produto">Produtos</a></li>
+        <li><a href="#sobree">Sobre</a></li>
+        <li><a href="#download">Download</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h1>Bem-vindo ao desafio</h1>
+      <p>Esta página contém alguns problemas propostos de propósito. Leia o README.md para entender o que precisa ser corrigido.</p>
+    </section>
+
+    <section>
+      <h2>Produtos</h2>
+      <p>Esta é a primeira seção de conteúdo da home. O link "Produtos" do cabeçalho deveria trazer o usuário direto para cá.</p>
+    </section>
+
+    <!-- Carrossel de bootstrap vai aqui -->
+     <section>
+        <em>Carrossel vai aqui</em>
+     </section>
+     
+
+    <section>
+      <h2>Sobre</h2>
+      <p>Seção interna da página. O link "Sobre" do cabeçalho deveria trazer o usuário direto para cá.</p>
+
+      <div class="grid-caixas">
+        <div class="caixa"><span>1</span><p>Caixa 1</p></div>
+        <div class="caixa"><span>2</span><p>Caixa 2</p></div>
+        <div class="caixa"><span>3</span><p>Caixa 3</p></div>
+        <div class="caixa"><span>4</span><p>Caixa 4</p></div>
+        <div class="caixa"><span>5</span><p>Caixa 5</p></div>
+        <div class="caixa"><span>6</span><p>Caixa 6</p></div>
+      </div>
+    </section>
+
+    <section id="download" class="download-area">
+      <h2>Baixe a EAP</h2>
+      <p>O arquivo correto está em algum lugar <code>assets/eap.pdf</code>.</p>
+      <a class="btn-download" href="asset/eap.pdf" download>Baixar PDF</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Desafio de correção de HTML/CSS — EAP Challenge</p>
+  </footer>
+
+</body>
+</html>

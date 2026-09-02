@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de IMC — Desafio de Correção</title>
+
+<style>
+  /* ===== Reset CSS ===== */
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  html { scroll-behavior: smooth; }
+  ul, ol { list-style: none; }
+  a { text-decoration: none; color: inherit; }
+  button { font: inherit; border: none; cursor: pointer; }
+
+  :root {
+    --azul-900: #12324f;
+    --azul-700: #1d5a8a;
+    --azul-500: #2f7fc1;
+    --azul-100: #eaf3fb;
+    --branco: #ffffff;
+    --branco-claro: #f7fbfe;
+    --pad: 8px;
+    --sombra: 0 4px 12px rgba(18, 50, 79, 0.12);
+    --header-altura: 64px;
+  }
+
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--branco-claro);
+    color: var(--azul-900);
+    line-height: 1.5;
+  }
+
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-altura);
+    background: var(--branco);
+    box-shadow: var(--sombra);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--pad) calc(var(--pad) * 3);
+    z-index: 100;
+  }
+
+  header .logo {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--azul-700);
+  }
+
+  header nav ul {
+    display: flex;
+    gap: calc(var(--pad) * 3);
+  }
+
+  header nav a {
+    padding: var(--pad);
+    font-weight: 500;
+    color: var(--azul-900);
+    border-radius: 6px;
+    transition: background 0.15s ease;
+  }
+
+  header nav a:hover,
+  header nav a:focus-visible {
+    background: var(--azul-100);
+  }
+
+  main {
+    padding-top: var(--header-altura);
+  }
+
+  section {
+    padding: calc(var(--pad) * 6) calc(var(--pad) * 3);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  section h1 {
+    color: var(--azul-700);
+    margin-bottom: calc(var(--pad) * 2);
+  }
+
+  section > p {
+    max-width: 65ch;
+    margin-bottom: calc(var(--pad) * 3);
+  }
+
+  .card-imc {
+    background: var(--branco);
+    border-radius: 8px;
+    box-shadow: var(--sombra);
+    padding: calc(var(--pad) * 4);
+  }
+
+  .campo {
+    margin-bottom: calc(var(--pad) * 3);
+  }
+
+  .campo label {
+    display: block;
+    margin-bottom: var(--pad);
+    font-weight: 600;
+  }
+
+  .campo input {
+    width: 100%;
+    padding: calc(var(--pad) * 1.5);
+    border: 1px solid var(--azul-100);
+    border-radius: 6px;
+    font-size: 1rem;
+    background: var(--branco-claro);
+    color: var(--azul-900);
+  }
+
+  .campo input:focus-visible {
+    outline: 2px solid var(--azul-500);
+    outline-offset: 2px;
+  }
+
+  .btn-calcular {
+    display: inline-block;
+    padding: calc(var(--pad) * 1.5) calc(var(--pad) * 4);
+    background: var(--azul-500);
+    color: var(--branco);
+    border-radius: 6px;
+    font-weight: 600;
+    box-shadow: var(--sombra);
+    transition: background 0.15s ease;
+  }
+
+  .btn-calcular:hover,
+  .btn-calcular:focus-visible {
+    background: var(--azul-700);
+  }
+
+  #resultado {
+    margin-top: calc(var(--pad) * 3);
+    padding: calc(var(--pad) * 2);
+    border-radius: 6px;
+    background: var(--azul-100);
+    color: var(--azul-900);
+    font-weight: 600;
+    min-height: 1.5em;
+  }
+
+  footer {
+    padding: calc(var(--pad) * 3);
+    text-align: center;
+    color: var(--azul-700);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+
+  <script>
+    const form = document.getElementById('form-imc');
+
+    form.addEventListener('submit', function (evento) {
+      evento.preventDefault();
+
+      const peso = parseFloat(document.getElementById('peso').value);
+      const altura = parseFloat(document.getElementById('altura').value);
+      const resultado = document.getElementById('resultado');
+
+      if (!peso || !altura) {
+        resultado.textContent = 'Preencha peso e altura corretamente.';
+        return;
+      }
+
+      const imc = peso / (altura * altura);
+      let classificacao = '';
+
+      if (imc < 18.5) classificacao = 'Abaixo do peso';
+      else if (imc < 25) classificacao = 'Peso normal';
+      else if (imc < 30) classificacao = 'Sobrepeso';
+      else classificacao = 'Obesidade';
+
+      resultado.textContent = `Seu IMC é ${imc.toFixed(2)} (${classificacao})`;
+    });
+  </script>
+
+  <header>
+    <div class="logo">Web Challenge</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="#calculadora">Calculadora</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="calculadora">
+      <h1>Calculadora de IMC</h1>
+      <p>Preencha peso e altura e envie o formulário. O resultado deve aparecer logo abaixo, sem recarregar a página.</p>
+
+      <div class="card-imc">
+        <form id="form-imc">
+          <div class="campo">
+            <label for="peso">Peso (kg)</label>
+            <input type="number" id="peso" name="peso" step="0.1" min="0" placeholder="Ex: 70" required>
+          </div>
+
+          <div class="campo">
+            <label for="altura">Altura (m)</label>
+            <input type="number" id="altura" name="altura" step="0.01" min="0" placeholder="Ex: 1.75" required>
+          </div>
+
+          <button type="submit" class="btn-calcular">Calcular IMC</button>
+        </form>
+
+        <div id="resultado" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Desafio de correção de HTML/CSS/JS — Calculadora de IMC</p>
+  </footer>
+
+</body>
+</html>
